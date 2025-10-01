@@ -1952,16 +1952,38 @@
             if (!firebaseConnected) return;
             
             try {
-                const docRef = await addDoc(collection(db, 'posts'), {
-                    ...post,
+                // Create a clean post object for Firebase
+                const firebasePost = {
+                    title: post.title,
+                    content: post.content,
+                    excerpt: post.excerpt,
+                    category: post.category,
+                    tags: post.tags || [],
+                    redirectUrl: post.redirectUrl || null,
+                    image: post.image || null,
+                    likes: post.likes || 0,
+                    views: post.views || 0,
+                    comments: post.comments || [],
                     date: post.date.toISOString(),
-                    createdAt: new Date().toISOString()
-                });
+                    createdAt: new Date().toISOString(),
+                    postId: post.id // Store original ID for reference
+                };
+                
+                const docRef = await addDoc(collection(db, 'posts'), firebasePost);
                 console.log('Post synced to Firebase with ID:', docRef.id);
-                showNotification('Post synced to Firebase!', 'success');
+                
+                // Update the local post with Firebase document ID
+                const postIndex = posts.findIndex(p => p.id === post.id);
+                if (postIndex !== -1) {
+                    posts[postIndex].firebaseId = docRef.id;
+                    savePosts();
+                }
+                
+                return docRef.id;
             } catch (error) {
                 console.error('Error syncing to Firebase:', error);
                 showNotification('Firebase sync failed, saved locally', 'error');
+                return null;
             }
         }
 
@@ -1981,24 +2003,52 @@
                     });
                 });
                 
-                // Only replace local posts if Firebase has more recent data
-                if (firebasePosts.length > 0) {
-                    // Merge Firebase posts with local posts, avoiding duplicates
-                    const mergedPosts = [...posts];
-                    
-                    firebasePosts.forEach(fbPost => {
-                        const existingIndex = mergedPosts.findIndex(p => p.id === fbPost.id);
-                        if (existingIndex === -1) {
-                            mergedPosts.push(fbPost);
-                        }
-                    });
-                    
-                    posts = mergedPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
-                    savePosts(); // Save merged data to localStorage
-                    console.log('Merged posts from Firebase:', posts.length);
+                // Replace local posts with Firebase data (Firebase is the source of truth)
+                if (firebasePosts.length >= 0) {
+                    posts = firebasePosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    savePosts(); // Save Firebase data to localStorage
+                    console.log('Loaded posts from Firebase:', posts.length);
                 }
             } catch (error) {
                 console.error('Error loading from Firebase:', error);
+            }
+        }
+
+        // Set up real-time listener for Firebase updates
+        function setupFirebaseListener() {
+            if (!firebaseConnected) return;
+            
+            try {
+                const unsubscribe = onSnapshot(collection(db, 'posts'), (snapshot) => {
+                    const firebasePosts = [];
+                    
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        firebasePosts.push({
+                            ...data,
+                            id: doc.id,
+                            date: new Date(data.date)
+                        });
+                    });
+                    
+                    // Update posts array with real-time data
+                    posts = firebasePosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    savePosts();
+                    
+                    // Update UI in real-time
+                    loadPosts();
+                    loadBlogPosts();
+                    updateStats();
+                    updateCategoryCounts();
+                    
+                    console.log('Real-time update: Posts synchronized from Firebase');
+                });
+                
+                // Store unsubscribe function for cleanup if needed
+                window.firebaseUnsubscribe = unsubscribe;
+                
+            } catch (error) {
+                console.error('Error setting up Firebase listener:', error);
             }
         }
 
@@ -2007,8 +2057,11 @@
             // Load saved posts from localStorage first
             loadSavedPosts();
             
-            // Then try to sync with Firebase
+            // Try to sync with Firebase and wait for completion
             await loadFromFirebase();
+            
+            // Set up real-time listener for Firebase updates
+            setupFirebaseListener();
             
             // Update UI
             loadPosts();
@@ -2837,5 +2890,5 @@
             init();
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987c0bd392acdd0d',t:'MTc1OTMyMjYxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987c15138244dd0d',t:'MTc1OTMyMjk5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
