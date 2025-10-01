@@ -652,36 +652,7 @@
             color: #94a3b8;
         }
 
-        /* Firebase Status */
-        .firebase-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 16px;
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 12px;
-            font-size: 14px;
-            color: #166534;
-        }
 
-        .dark-mode .firebase-status {
-            background: rgba(34, 197, 94, 0.1);
-            border-color: rgba(34, 197, 94, 0.3);
-            color: #4ade80;
-        }
-
-        .firebase-status.disconnected {
-            background: #fef2f2;
-            border-color: #fecaca;
-            color: #dc2626;
-        }
-
-        .dark-mode .firebase-status.disconnected {
-            background: rgba(239, 68, 68, 0.1);
-            border-color: rgba(239, 68, 68, 0.3);
-            color: #f87171;
-        }
 
         /* Admin Panel */
         .admin-nav {
@@ -1628,13 +1599,7 @@
                 </div>
             </div>
 
-            <div class="sidebar-card">
-                <h3 class="sidebar-title">Firebase Status</h3>
-                <div class="firebase-status" id="firebaseStatus">
-                    <span>🔥</span>
-                    <span>Connected to Firebase</span>
-                </div>
-            </div>
+
 
             <div class="sidebar-card">
                 <h3 class="sidebar-title">Categories</h3>
@@ -1899,9 +1864,9 @@
 
     <script type="module">
         // Firebase Configuration
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
-        import { getAnalytics } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js';
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js';
+        import { getAnalytics } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js';
 
         const firebaseConfig = {
             apiKey: "AIzaSyAVTR8ZdVa8H3QpQ5Qeght7yDwdsNoC1fo",
@@ -1922,23 +1887,12 @@
             db = getFirestore(app);
             analytics = getAnalytics(app);
             firebaseConnected = true;
-            updateFirebaseStatus(true);
             console.log('Firebase initialized successfully');
         } catch (error) {
             console.error('Firebase initialization failed:', error);
-            updateFirebaseStatus(false);
         }
 
-        function updateFirebaseStatus(connected) {
-            const statusElement = document.getElementById('firebaseStatus');
-            if (connected) {
-                statusElement.innerHTML = '<span>🔥</span><span>Connected to Firebase</span>';
-                statusElement.classList.remove('disconnected');
-            } else {
-                statusElement.innerHTML = '<span>⚠️</span><span>Firebase Disconnected</span>';
-                statusElement.classList.add('disconnected');
-            }
-        }
+
 
         // Global state
         let isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
@@ -2890,5 +2844,5 @@
             init();
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987c15138244dd0d',t:'MTc1OTMyMjk5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987c1d739293dd0d',t:'MTc1OTMyMzMzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
