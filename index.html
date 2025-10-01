@@ -1034,6 +1034,231 @@
             border-color: #334155;
         }
 
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .dark-mode .about-text h3 {
+            color: #e2e8f0;
+        }
+
+        .about-text h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 32px 0 16px 0;
+            color: #3b82f6;
+        }
+
+        .dark-mode .about-text h4 {
+            color: #60a5fa;
+        }
+
+        .about-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-text li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .about-text li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .tech-tag {
+            background: #eff6ff;
+            color: #3b82f6;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .dark-mode .tech-tag {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .portfolio-item {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .portfolio-image svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-content {
+            padding: 24px;
+        }
+
+        .portfolio-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+
+        .portfolio-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .dark-mode .portfolio-content p {
+            color: #94a3b8;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .contact-methods {
+            margin-top: 40px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border-radius: 10px;
+        }
+
+        .dark-mode .contact-icon {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .contact-method strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-method p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .dark-mode .contact-method p {
+            color: #94a3b8;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .dark-mode .contact-form {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
         /* Responsive Design */
         @media (max-width: 1024px) {
             .main-container {
@@ -1057,6 +1282,15 @@
 
             .nav-menu {
                 display: none;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
             }
 
             .search-box {
@@ -1139,18 +1373,19 @@
             </a>
             
             <nav class="nav-menu">
-                <a href="#" class="nav-link active">Home</a>
-                <a href="#" class="nav-link">About</a>
-                <a href="#" class="nav-link">Blog</a>
-                <a href="#" class="nav-link">Portfolio</a>
-                <a href="#" class="nav-link">Contact</a>
+                <a href="#" class="nav-link active" onclick="showSection('home')">Home</a>
+                <a href="#" class="nav-link" onclick="showSection('about')">About</a>
+                <a href="#" class="nav-link" onclick="showSection('blog')">Blog</a>
+                <a href="#" class="nav-link" onclick="showSection('portfolio')">Portfolio</a>
+                <a href="#" class="nav-link" onclick="showSection('contact')">Contact</a>
             </nav>
             
             <div class="header-actions">
                 <input type="text" class="search-box" placeholder="Search articles..." id="searchInput">
                 
                 <div class="admin-nav" id="adminNav">
-                    <button class="btn btn-secondary" onclick="openAdminPanel()">Admin Panel</button>
+                    <button class="btn btn-secondary" onclick="showSection('blog')">View Blog</button>
+                    <button class="btn btn-secondary" onclick="openAdminPanel()">Settings</button>
                     <button class="btn btn-secondary" onclick="logout()">Logout</button>
                 </div>
                 
@@ -1185,25 +1420,198 @@
     <!-- Main Content -->
     <div class="main-container">
         <main class="content-area">
-            <div class="posts-header">
-                <h2 class="posts-title">Latest Articles</h2>
-                <div class="filter-tabs">
-                    <button class="filter-tab active" onclick="filterPosts('all')">All</button>
-                    <button class="filter-tab" onclick="filterPosts('tech')">Technology</button>
-                    <button class="filter-tab" onclick="filterPosts('design')">Design</button>
-                    <button class="filter-tab" onclick="filterPosts('sports')">Sports</button>
-                    <button class="filter-tab" onclick="filterPosts('programming')">Programming</button>
-                    <button class="filter-tab" onclick="filterPosts('computing')">Computing</button>
-                    <button class="filter-tab" onclick="filterPosts('social')">Social Media</button>
-                    <button class="filter-tab" onclick="filterPosts('hacking')">Hacking</button>
-                    <button class="filter-tab" onclick="filterPosts('joking')">Joking</button>
-                    <button class="filter-tab" onclick="filterPosts('life')">Lifestyle</button>
-                    <button class="filter-tab" onclick="filterPosts('travel')">Travel</button>
+            <!-- Home Section -->
+            <div id="homeSection" class="page-section active">
+                <div class="posts-header">
+                    <h2 class="posts-title">Latest Articles</h2>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" onclick="filterPosts('all')">All</button>
+                        <button class="filter-tab" onclick="filterPosts('tech')">Technology</button>
+                        <button class="filter-tab" onclick="filterPosts('design')">Design</button>
+                        <button class="filter-tab" onclick="filterPosts('sports')">Sports</button>
+                        <button class="filter-tab" onclick="filterPosts('programming')">Programming</button>
+                        <button class="filter-tab" onclick="filterPosts('computing')">Computing</button>
+                        <button class="filter-tab" onclick="filterPosts('social')">Social Media</button>
+                        <button class="filter-tab" onclick="filterPosts('hacking')">Hacking</button>
+                        <button class="filter-tab" onclick="filterPosts('joking')">Joking</button>
+                        <button class="filter-tab" onclick="filterPosts('life')">Lifestyle</button>
+                        <button class="filter-tab" onclick="filterPosts('travel')">Travel</button>
+                    </div>
+                </div>
+                
+                <div class="posts-grid" id="postsGrid">
+                    <!-- Posts will be dynamically loaded here -->
                 </div>
             </div>
-            
-            <div class="posts-grid" id="postsGrid">
-                <!-- Posts will be dynamically loaded here -->
+
+            <!-- About Section -->
+            <div id="aboutSection" class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Hello, I'm Farhan Islam</h3>
+                        <p>I'm a passionate full-stack developer and tech enthusiast with a love for creating meaningful digital experiences. My journey in technology spans several years, during which I've worked on various projects ranging from web applications to mobile solutions.</p>
+                        
+                        <h4>What I Do</h4>
+                        <ul>
+                            <li>Full-Stack Web Development</li>
+                            <li>Mobile Application Development</li>
+                            <li>UI/UX Design</li>
+                            <li>Technical Writing & Blogging</li>
+                            <li>Open Source Contributions</li>
+                        </ul>
+                        
+                        <h4>Technologies I Work With</h4>
+                        <div class="tech-stack">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">HTML/CSS</span>
+                            <span class="tech-tag">TypeScript</span>
+                        </div>
+                        
+                        <p>When I'm not coding, you can find me exploring new technologies, writing technical articles, or sharing knowledge with the developer community. I believe in continuous learning and staying updated with the latest trends in technology.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Section -->
+            <div id="blogSection" class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Blog Posts</h2>
+                </div>
+                <div class="posts-grid" id="blogPostsGrid">
+                    <!-- Blog posts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Portfolio Section -->
+            <div id="portfolioSection" class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">My Portfolio</h2>
+                </div>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="300" height="200" fill="#3b82f6"/>
+                                <text x="150" y="100" text-anchor="middle" fill="white" font-size="24" font-weight="bold">E-Commerce</text>
+                                <text x="150" y="130" text-anchor="middle" fill="white" font-size="14">React & Node.js</text>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>E-Commerce Platform</h3>
+                            <p>A full-featured e-commerce platform built with React, Node.js, and MongoDB. Features include user authentication, payment integration, and admin dashboard.</p>
+                            <div class="portfolio-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="300" height="200" fill="#8b5cf6"/>
+                                <text x="150" y="100" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Task Manager</text>
+                                <text x="150" y="130" text-anchor="middle" fill="white" font-size="14">Vue.js & Firebase</text>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Task Management App</h3>
+                            <p>A collaborative task management application with real-time updates, team collaboration features, and project tracking capabilities.</p>
+                            <div class="portfolio-tags">
+                                <span class="tech-tag">Vue.js</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Vuetify</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="300" height="200" fill="#10b981"/>
+                                <text x="150" y="100" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Weather App</text>
+                                <text x="150" y="130" text-anchor="middle" fill="white" font-size="14">React Native</text>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Weather Forecast App</h3>
+                            <p>A mobile weather application with location-based forecasts, weather alerts, and beautiful animated weather icons.</p>
+                            <div class="portfolio-tags">
+                                <span class="tech-tag">React Native</span>
+                                <span class="tech-tag">API Integration</span>
+                                <span class="tech-tag">Geolocation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div id="contactSection" class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Get In Touch</h2>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Let's Connect</h3>
+                        <p>I'm always interested in hearing about new opportunities, collaborations, or just having a chat about technology. Feel free to reach out!</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <span class="contact-icon">✉️</span>
+                                <div>
+                                    <strong>Email</strong>
+                                    <p>999farhanislam@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <span class="contact-icon">📱</span>
+                                <div>
+                                    <strong>Phone</strong>
+                                    <p>Available upon request</p>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <span class="contact-icon">📍</span>
+                                <div>
+                                    <strong>Location</strong>
+                                    <p>Available for remote work worldwide</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form onsubmit="handleContactForm(event)">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-input" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" id="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-input" id="contactSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-textarea" id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </main>
 
@@ -1533,49 +1941,11 @@
         }
 
         // Global state
-        let isLoggedIn = false;
+        let isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
         let currentFilter = 'all';
-        let posts = [
-            {
-                id: 1,
-                title: "Building Modern Web Applications with React and TypeScript",
-                content: "In this comprehensive guide, we'll explore how to build scalable and maintainable web applications using React and TypeScript. We'll cover best practices, common patterns, and advanced techniques that will help you create professional-grade applications.",
-                excerpt: "Learn how to leverage the power of React and TypeScript to build robust, type-safe web applications with better developer experience and fewer runtime errors.",
-                category: "tech",
-                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2361dafb'/%3E%3Cstop offset='100%25' style='stop-color:%233178c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='300' fill='url(%23bg)'/%3E%3Ctext x='300' y='150' text-anchor='middle' fill='white' font-size='48' font-weight='bold'%3EReact + TS%3C/text%3E%3Ctext x='300' y='200' text-anchor='middle' fill='white' font-size='18' opacity='0.9'%3EModern Web Development%3C/text%3E%3C/svg%3E",
-                tags: ["react", "typescript", "web development"],
-                date: new Date('2024-01-15'),
-                likes: 42,
-                views: 1250,
-                comments: []
-            },
-            {
-                id: 2,
-                title: "The Art of Minimalist UI Design",
-                content: "Minimalism in UI design isn't just about using less elements—it's about creating meaningful experiences through thoughtful reduction. This article explores the principles and practices of minimalist design.",
-                excerpt: "Discover how minimalist design principles can improve user experience and create more impactful digital interfaces.",
-                category: "design",
-                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cdefs%3E%3ClinearGradient id='minimal' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f8fafc'/%3E%3Cstop offset='100%25' style='stop-color:%23e2e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='300' fill='url(%23minimal)'/%3E%3Ccircle cx='300' cy='150' r='60' fill='%233b82f6' opacity='0.8'/%3E%3Ctext x='300' y='240' text-anchor='middle' fill='%23334155' font-size='24' font-weight='600'%3EMinimal Design%3C/text%3E%3C/svg%3E",
-                tags: ["design", "ui", "minimalism"],
-                date: new Date('2024-01-12'),
-                likes: 38,
-                views: 890,
-                comments: []
-            },
-            {
-                id: 3,
-                title: "My Journey to Digital Nomadism",
-                content: "After years of traditional office work, I decided to embrace the digital nomad lifestyle. Here's what I learned about remote work, travel, and finding balance in an increasingly connected world.",
-                excerpt: "Personal insights and practical tips from transitioning to a location-independent lifestyle while maintaining productivity and work-life balance.",
-                category: "life",
-                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cdefs%3E%3ClinearGradient id='nomad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23fbbf24'/%3E%3Cstop offset='100%25' style='stop-color:%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='300' fill='url(%23nomad)'/%3E%3Ctext x='300' y='140' text-anchor='middle' fill='white' font-size='36' font-weight='bold'%3E🌍 Digital Nomad%3C/text%3E%3Ctext x='300' y='180' text-anchor='middle' fill='white' font-size='18' opacity='0.9'%3EWork From Anywhere%3C/text%3E%3C/svg%3E",
-                tags: ["lifestyle", "remote work", "travel"],
-                date: new Date('2024-01-10'),
-                likes: 56,
-                views: 1420,
-                comments: []
-            }
-        ];
+        let currentSection = 'home';
+        let posts = [];
+        let isSubmitting = false; // Prevent duplicate submissions
 
         // Firebase functions
         async function syncToFirebase(post) {
@@ -1611,9 +1981,21 @@
                     });
                 });
                 
+                // Only replace local posts if Firebase has more recent data
                 if (firebasePosts.length > 0) {
-                    posts = firebasePosts;
-                    console.log('Loaded posts from Firebase:', firebasePosts.length);
+                    // Merge Firebase posts with local posts, avoiding duplicates
+                    const mergedPosts = [...posts];
+                    
+                    firebasePosts.forEach(fbPost => {
+                        const existingIndex = mergedPosts.findIndex(p => p.id === fbPost.id);
+                        if (existingIndex === -1) {
+                            mergedPosts.push(fbPost);
+                        }
+                    });
+                    
+                    posts = mergedPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    savePosts(); // Save merged data to localStorage
+                    console.log('Merged posts from Firebase:', posts.length);
                 }
             } catch (error) {
                 console.error('Error loading from Firebase:', error);
@@ -1622,12 +2004,86 @@
 
         // Initialize the application
         async function init() {
+            // Load saved posts from localStorage first
+            loadSavedPosts();
+            
+            // Then try to sync with Firebase
             await loadFromFirebase();
+            
+            // Update UI
             loadPosts();
             updateStats();
             updateCategoryCounts();
             setupSearch();
             loadTheme();
+            checkLoginStatus();
+        }
+
+        // Navigation functions
+        window.showSection = function(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + 'Section').classList.add('active');
+            
+            // Add active class to clicked nav link
+            event.target.classList.add('active');
+            
+            currentSection = sectionName;
+            
+            // Load posts for blog section
+            if (sectionName === 'blog') {
+                loadBlogPosts();
+            }
+        }
+
+        function loadBlogPosts() {
+            const container = document.getElementById('blogPostsGrid');
+            container.innerHTML = '';
+            
+            if (posts.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #64748b; padding: 40px; grid-column: 1 / -1;">No blog posts available.</p>';
+                return;
+            }
+            
+            posts.forEach(post => {
+                const postElement = createPostElement(post);
+                container.appendChild(postElement);
+            });
+        }
+
+        function checkLoginStatus() {
+            if (isLoggedIn) {
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('adminNav').classList.add('show');
+            }
+        }
+
+        // Contact form handler
+        window.handleContactForm = function(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // In a real application, you would send this to a server
+            showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
+            
+            // Clear form
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
         }
 
         // Theme management
@@ -1665,6 +2121,7 @@
             // Simple authentication (in production, use proper authentication)
             if (email === '999farhanislam@gmail.com' && password === '@#$SaGoR@#$1') {
                 isLoggedIn = true;
+                localStorage.setItem('adminLoggedIn', 'true');
                 document.getElementById('loginBtn').style.display = 'none';
                 document.getElementById('adminNav').classList.add('show');
                 closeLogin();
@@ -1676,6 +2133,7 @@
 
         window.logout = function() {
             isLoggedIn = false;
+            localStorage.removeItem('adminLoggedIn');
             document.getElementById('loginBtn').style.display = 'inline-flex';
             document.getElementById('adminNav').classList.remove('show');
             closeAdminPanel();
@@ -1719,91 +2177,117 @@
         window.handleCreatePost = async function(event) {
             event.preventDefault();
             
-            const title = document.getElementById('postTitle').value;
-            const category = document.getElementById('postCategory').value;
-            const content = document.getElementById('postContent').value;
-            const tags = document.getElementById('postTags').value.split(',').map(tag => tag.trim());
-            const redirectUrl = document.getElementById('postRedirect').value;
-            const imageFile = document.getElementById('postImage').files[0];
-            const editId = document.getElementById('postTitle').dataset.editId;
+            // Prevent duplicate submissions
+            if (isSubmitting) {
+                return;
+            }
             
-            // Check if editing existing post
-            if (editId) {
-                const postIndex = posts.findIndex(p => p.id == editId);
-                if (postIndex !== -1) {
-                    posts[postIndex] = {
-                        ...posts[postIndex],
-                        title,
-                        content,
-                        excerpt: content.substring(0, 150) + '...',
-                        category,
-                        tags,
-                        redirectUrl: redirectUrl || null
-                    };
-                    
-                    if (imageFile) {
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-                            posts[postIndex].image = e.target.result;
+            isSubmitting = true;
+            
+            try {
+                const title = document.getElementById('postTitle').value;
+                const category = document.getElementById('postCategory').value;
+                const content = document.getElementById('postContent').value;
+                const tags = document.getElementById('postTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+                const redirectUrl = document.getElementById('postRedirect').value;
+                const imageFile = document.getElementById('postImage').files[0];
+                const editId = document.getElementById('postTitle').dataset.editId;
+                
+                // Check if editing existing post
+                if (editId) {
+                    const postIndex = posts.findIndex(p => p.id == editId);
+                    if (postIndex !== -1) {
+                        posts[postIndex] = {
+                            ...posts[postIndex],
+                            title,
+                            content,
+                            excerpt: content.substring(0, 150) + (content.length > 150 ? '...' : ''),
+                            category,
+                            tags,
+                            redirectUrl: redirectUrl || null
+                        };
+                        
+                        if (imageFile) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                posts[postIndex].image = e.target.result;
+                                savePosts();
+                                loadPosts();
+                                loadBlogPosts();
+                                updateStats();
+                                updateCategoryCounts();
+                                loadPostsForManagement();
+                                clearForm();
+                                showNotification('Post updated successfully!', 'success');
+                                isSubmitting = false;
+                            };
+                            reader.readAsDataURL(imageFile);
+                        } else {
                             savePosts();
                             loadPosts();
+                            loadBlogPosts();
                             updateStats();
                             updateCategoryCounts();
+                            loadPostsForManagement();
                             clearForm();
                             showNotification('Post updated successfully!', 'success');
-                        };
-                        reader.readAsDataURL(imageFile);
-                    } else {
+                            isSubmitting = false;
+                        }
+                        return;
+                    }
+                }
+
+                // Create new post
+                const newPost = {
+                    id: Date.now() + Math.random(), // Ensure unique ID
+                    title,
+                    content,
+                    excerpt: content.substring(0, 150) + (content.length > 150 ? '...' : ''),
+                    category,
+                    tags,
+                    redirectUrl: redirectUrl || null,
+                    date: new Date(),
+                    likes: 0,
+                    views: 0,
+                    comments: []
+                };
+
+                if (imageFile) {
+                    const reader = new FileReader();
+                    reader.onload = async function(e) {
+                        newPost.image = e.target.result;
+                        posts.unshift(newPost);
+                        await syncToFirebase(newPost);
                         savePosts();
                         loadPosts();
+                        loadBlogPosts();
                         updateStats();
                         updateCategoryCounts();
+                        loadPostsForManagement();
                         clearForm();
-                        showNotification('Post updated successfully!', 'success');
-                    }
-                    return;
-                }
-            }
-
-            const newPost = {
-                id: Date.now(),
-                title,
-                content,
-                excerpt: content.substring(0, 150) + '...',
-                category,
-                tags,
-                redirectUrl: redirectUrl || null,
-                date: new Date(),
-                likes: 0,
-                views: 0,
-                comments: []
-            };
-
-            if (imageFile) {
-                const reader = new FileReader();
-                reader.onload = async function(e) {
-                    newPost.image = e.target.result;
+                        showNotification('Post published successfully!', 'success');
+                        isSubmitting = false;
+                    };
+                    reader.readAsDataURL(imageFile);
+                } else {
+                    // Default image if none provided
+                    newPost.image = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23f1f5f9'/%3E%3Ctext x='300' y='150' text-anchor='middle' fill='%2364748b' font-size='20'%3E${encodeURIComponent(title)}%3C/text%3E%3C/svg%3E`;
                     posts.unshift(newPost);
                     await syncToFirebase(newPost);
                     savePosts();
                     loadPosts();
+                    loadBlogPosts();
                     updateStats();
                     updateCategoryCounts();
+                    loadPostsForManagement();
                     clearForm();
                     showNotification('Post published successfully!', 'success');
-                };
-                reader.readAsDataURL(imageFile);
-            } else {
-                // Default image if none provided
-                newPost.image = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23f1f5f9'/%3E%3Ctext x='300' y='150' text-anchor='middle' fill='%2364748b' font-size='24'%3E${title}%3C/text%3E%3C/svg%3E`;
-                posts.unshift(newPost);
-                await syncToFirebase(newPost);
-                savePosts();
-                loadPosts();
-                updateStats();
-                updateCategoryCounts();
-                clearForm();
-                showNotification('Post published successfully!', 'success');
+                    isSubmitting = false;
+                }
+            } catch (error) {
+                console.error('Error creating post:', error);
+                showNotification('Error creating post. Please try again.', 'error');
+                isSubmitting = false;
             }
         }
 
@@ -1817,6 +2301,8 @@
             document.getElementById('imagePreview').style.display = 'none';
             // Clear edit mode
             delete document.getElementById('postTitle').dataset.editId;
+            // Reset submission flag
+            isSubmitting = false;
         }
 
         window.previewImage = function() {
@@ -1883,6 +2369,7 @@
                     posts.splice(postIndex, 1);
                     savePosts();
                     loadPosts();
+                    loadBlogPosts(); // Also update blog section
                     loadPostsForManagement();
                     updateStats();
                     updateCategoryCounts();
@@ -2347,9 +2834,8 @@
 
         // Initialize the application
         document.addEventListener('DOMContentLoaded', () => {
-            loadSavedPosts();
             init();
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987be91cb342dd0d',t:'MTc1OTMyMTE5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987c0bd392acdd0d',t:'MTc1OTMyMjYxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
